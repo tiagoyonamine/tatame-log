@@ -32,9 +32,13 @@ function PrimaryRow({ label, accent, idealProj, trendProj }: ProjectionRow) {
           <p className="text-white text-sm font-medium flex items-center gap-1.5">
             {label}
             {sprint && (
-              <span className="flex items-center gap-1 text-[10px] font-bold text-orange-300 bg-orange-400/15 border border-orange-400/30 px-2 py-0.5 rounded-full">
-                <Flame size={10} />
-                RETA FINAL
+              <span
+                role="img"
+                aria-label="Reta final — poucas aulas restantes"
+                title="Reta final — poucas aulas restantes"
+                className="flex items-center justify-center w-5 h-5 shrink-0 text-orange-300 bg-orange-400/15 border border-orange-400/30 rounded-full"
+              >
+                <Flame size={11} />
               </span>
             )}
           </p>

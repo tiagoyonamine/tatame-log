@@ -112,7 +112,7 @@ export function Settings({ profile, totalClasses, onSave, onClose }: SettingsPro
               type="date"
               value={beltStartDate}
               onChange={e => setBeltStartDate(e.target.value)}
-              className="w-full bg-slate-800 text-white rounded-xl px-4 py-3 text-sm border border-slate-700 focus:border-blue-500 focus:outline-none"
+              className="w-full min-w-0 bg-slate-800 text-white rounded-xl px-4 py-3 text-sm border border-slate-700 focus:border-blue-500 focus:outline-none"
             />
           </div>
 

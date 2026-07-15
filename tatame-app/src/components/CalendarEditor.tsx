@@ -117,11 +117,11 @@ export function CalendarEditor({ trainings, beltStartDate, onToggle }: CalendarE
       </div>
 
       {/* Resumo do mês */}
-      <div className="mt-4 pt-3 border-t border-slate-700/60 flex items-center justify-between">
+      <div className="mt-4 pt-3 border-t border-slate-700/60 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
         <span className="text-slate-500 text-xs">
           Toque num dia para marcar ou desmarcar treino
         </span>
-        <span className="text-slate-300 text-xs font-medium tabular-nums">
+        <span className="text-slate-300 text-xs font-medium tabular-nums shrink-0">
           {monthCount} {monthCount === 1 ? 'treino' : 'treinos'}
         </span>
       </div>

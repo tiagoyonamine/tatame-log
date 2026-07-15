@@ -22,7 +22,7 @@ export function QuickNoteSheet({ date, existingTags, onSave, onDismiss }: QuickN
   return (
     <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center">
       <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={onDismiss} />
-      <div className="relative w-full sm:max-w-md bg-slate-900 rounded-t-3xl sm:rounded-2xl p-6 pb-safe-or-6 z-10">
+      <div className="relative w-full sm:max-w-md bg-slate-900 rounded-t-3xl sm:rounded-2xl p-6 pb-safe-or-6 z-10 max-h-[88vh] overflow-y-auto">
         <div className="flex items-center justify-between mb-1">
           <h2 className="text-white text-lg font-semibold">O que você aprendeu?</h2>
           <button type="button" onClick={onDismiss} aria-label="Fechar" className="text-slate-400 hover:text-white transition-colors">

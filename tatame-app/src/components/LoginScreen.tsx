@@ -109,8 +109,8 @@ export function LoginScreen({ status, onSetup, onLogin }: LoginScreenProps) {
         </p>
       </div>
       </div>
-      <footer className="py-6 text-center">
-        <p className="text-slate-700 text-xs">
+      <footer className="pb-4 pt-1 text-center">
+        <p className="text-slate-700 text-xs leading-none">
           © 2026 ·{' '}
           <a href="https://sushi.st" target="_blank" rel="noopener noreferrer" className="hover:text-slate-500 transition-colors">
             sushi.st

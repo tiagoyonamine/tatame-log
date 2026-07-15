@@ -12,6 +12,7 @@ import {
   getWeekdayDistribution,
   projectAtPace,
   projectCurrentMonth,
+  formatDate,
   DEFAULT_GRADUATION_RULES,
   today,
 } from './utils/calculations';
@@ -26,6 +27,7 @@ import { WeeklyRhythm } from './components/WeeklyRhythm';
 import { Notebook } from './components/Notebook';
 import { QuickNoteSheet } from './components/QuickNoteSheet';
 import { Settings } from './components/Settings';
+import { ConfirmDialog } from './components/ConfirmDialog';
 import { Toast } from './components/Toast';
 import type { Training, TrainingType } from './types';
 
@@ -108,6 +110,7 @@ function Dashboard({ logout, token }: { logout: () => void; token: string }) {
   const [showForm, setShowForm] = useState(false);
   const [editingTraining, setEditingTraining] = useState<Training | undefined>();
   const [quickNoteDate, setQuickNoteDate] = useState<string | null>(null);
+  const [pendingRemoveDate, setPendingRemoveDate] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const [showSettings, setShowSettings] = useState(false);
 
@@ -166,8 +169,19 @@ function Dashboard({ logout, token }: { logout: () => void; token: string }) {
   }
 
   function handleToggleDay(date: string) {
+    const existing = trainings.find(t => t.date === date);
+    if (existing) {
+      // Remover é destrutivo (some com a anotação do Caderno também) — confirma antes.
+      setPendingRemoveDate(date);
+      return;
+    }
     const created = toggleTrainingDay(date);
     if (created) setQuickNoteDate(date);
+  }
+
+  function confirmRemoveDay() {
+    if (pendingRemoveDate) toggleTrainingDay(pendingRemoveDate);
+    setPendingRemoveDate(null);
   }
 
   function saveQuickNote(notes: string, tags: string[]) {
@@ -378,8 +392,8 @@ function Dashboard({ logout, token }: { logout: () => void; token: string }) {
       </div>
 
       {/* Footer */}
-      <footer className="pb-8 pt-1 text-center">
-        <p className="text-slate-700 text-xs">
+      <footer className="pb-4 pt-1 text-center">
+        <p className="text-slate-700 text-xs leading-none">
           © 2026 ·{' '}
           <a
             href="https://sushi.st"
@@ -404,6 +418,24 @@ function Dashboard({ logout, token }: { logout: () => void; token: string }) {
           onDismiss={() => setQuickNoteDate(null)}
         />
       )}
+
+      {/* Confirmação antes de desmarcar um dia no calendário (some com a anotação também) */}
+      {pendingRemoveDate && (() => {
+        const t = trainings.find(tr => tr.date === pendingRemoveDate);
+        const hasNote = !!(t && ((t.notes && t.notes.trim()) || (t.tags && t.tags.length > 0)));
+        return (
+          <ConfirmDialog
+            title="Remover este treino?"
+            message={
+              hasNote
+                ? `O treino de ${formatDate(pendingRemoveDate)} tem uma anotação no Caderno — ela também será removida.`
+                : `Isso remove o treino de ${formatDate(pendingRemoveDate)} do seu histórico.`
+            }
+            onConfirm={confirmRemoveDay}
+            onCancel={() => setPendingRemoveDate(null)}
+          />
+        );
+      })()}
 
       {/* Form modal */}
       {showForm && (

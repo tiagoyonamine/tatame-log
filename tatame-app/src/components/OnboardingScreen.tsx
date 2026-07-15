@@ -126,7 +126,7 @@ export function OnboardingScreen({ onComplete }: OnboardingScreenProps) {
                 value={beltDate}
                 max={today}
                 onChange={e => setBeltDate(e.target.value)}
-                className="w-full bg-slate-700 text-white rounded-xl px-4 py-3 text-sm border border-slate-600 focus:border-blue-500 focus:outline-none"
+                className="w-full min-w-0 bg-slate-700 text-white rounded-xl px-4 py-3 text-sm border border-slate-600 focus:border-blue-500 focus:outline-none"
               />
             </div>
 
@@ -256,8 +256,8 @@ export function OnboardingScreen({ onComplete }: OnboardingScreenProps) {
         <p className="text-slate-700 text-xs text-center mt-4">Sessão salva por 30 dias</p>
       </div>
       </div>
-      <footer className="py-6 text-center">
-        <p className="text-slate-700 text-xs">
+      <footer className="pb-4 pt-1 text-center">
+        <p className="text-slate-700 text-xs leading-none">
           © 2026 ·{' '}
           <a href="https://sushi.st" target="_blank" rel="noopener noreferrer" className="hover:text-slate-500 transition-colors">
             sushi.st

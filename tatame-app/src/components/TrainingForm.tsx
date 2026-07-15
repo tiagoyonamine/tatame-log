@@ -46,7 +46,7 @@ export function TrainingForm({ onSubmit, onClose, editing, existingTags = [] }: 
       {/* Sheet */}
       <form
         onSubmit={handleSubmit}
-        className="relative w-full sm:max-w-md bg-slate-900 rounded-t-3xl sm:rounded-2xl p-6 pb-safe-or-6 z-10"
+        className="relative w-full sm:max-w-md bg-slate-900 rounded-t-3xl sm:rounded-2xl p-6 pb-safe-or-6 z-10 max-h-[88vh] overflow-y-auto"
       >
         <div className="flex items-center justify-between mb-6">
           <h2 className="text-white text-lg font-semibold">
@@ -67,7 +67,7 @@ export function TrainingForm({ onSubmit, onClose, editing, existingTags = [] }: 
               onChange={e => setDate(e.target.value)}
               max={today()}
               required
-              className="w-full bg-slate-800 text-white rounded-xl px-4 py-3 text-sm border border-slate-700 focus:border-blue-500 focus:outline-none"
+              className="w-full min-w-0 bg-slate-800 text-white rounded-xl px-4 py-3 text-sm border border-slate-700 focus:border-blue-500 focus:outline-none"
             />
           </div>
 

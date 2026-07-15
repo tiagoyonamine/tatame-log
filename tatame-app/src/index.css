@@ -1,0 +1,31 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Espaço para o indicador home (iPhone sem botão) */
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background-color: #020617; /* slate-950 — preenche o safe area com a cor certa */
+}
+
+#root {
+  min-height: 100svh;
+}
+
+/* Anel de foco visível para navegação por teclado — inputs já têm o próprio
+   destaque via focus:border, então isso cobre botões, links e selects. */
+button:focus-visible,
+a:focus-visible,
+select:focus-visible {
+  outline: 2px solid #60a5fa;
+  outline-offset: 2px;
+  border-radius: 4px;
+}

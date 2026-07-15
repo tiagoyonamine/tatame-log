@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <rect width="48" height="48" rx="10" fill="#0f172a"/>
+  <!-- esteira central (½ tatame) = seu lugar -->
+  <rect x="19" y="19" width="10" height="10" rx="1" fill="#3b82f6"/>
+  <!-- borda externa do dojô -->
+  <rect x="9" y="9" width="30" height="30" rx="2" stroke="#cbd5e1" stroke-width="1.6"/>
+  <!-- juntas em cata-vento (heri) -->
+  <path d="M9 19 H29 M29 9 V29 M39 29 H19 M19 39 V19" stroke="#cbd5e1" stroke-width="1.6" stroke-linecap="round"/>
+</svg>

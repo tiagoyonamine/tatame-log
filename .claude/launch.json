@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "tatame-log",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev", "--prefix", "tatame-app", "--", "--port", "5173"],
+      "port": 5173
+    }
+  ]
+}

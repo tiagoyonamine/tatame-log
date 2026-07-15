@@ -101,9 +101,10 @@ export function Projections({ rows }: ProjectionsProps) {
 
       {rest.length > 0 && (
         <div className="mt-4 pt-3 border-t border-slate-700/60 divide-y divide-slate-700/40">
-          {rest.map((row, i) => (
-            <CompactRow key={row.key} {...row} isFinal={i === rest.length - 1} />
-          ))}
+          {rest.map((row, i) => {
+            const { key, ...rowProps } = row;
+            return <CompactRow key={key} {...rowProps} isFinal={i === rest.length - 1} />;
+          })}
         </div>
       )}
     </div>

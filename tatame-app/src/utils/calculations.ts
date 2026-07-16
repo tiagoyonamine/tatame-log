@@ -1,10 +1,10 @@
-import type { BeltColor, GraduationRules, Training } from '../types';
+import type { BeltColor, BeltRuleValues, GraduationRules, Training } from '../types';
 
-// Regras padrão (Alliance): 65 aulas/grau × 5 graus = 325 aulas/faixa;
-// 2 anos mínimo na azul, 1,5 na roxa, 1 na marrom antes de avançar.
+// Regras padrão (Alliance): aulas por grau variam por faixa (branca 30, azul 65, roxa 75,
+// marrom 85), 4 graus por faixa; 2 anos mínimo na azul, 1,5 na roxa, 1 na marrom antes de avançar.
 export const DEFAULT_GRADUATION_RULES: GraduationRules = {
-  classesPerDegree: 65,
-  degreesPerBelt: 5,
+  classesPerDegree: { white: 30, blue: 65, purple: 75, brown: 85 },
+  degreesPerBelt: { white: 4, blue: 4, purple: 4, brown: 4 },
   minStayYears: { white: 0, blue: 2, purple: 1.5, brown: 1 },
 };
 
@@ -70,9 +70,12 @@ export function getWeekStreak(trainings: Training[], minPerWeek = 2): number {
 
 export function getCurrentDegree(
   totalClasses: number,
-  classesPerDegree = DEFAULT_GRADUATION_RULES.classesPerDegree,
-  degreesPerBelt = DEFAULT_GRADUATION_RULES.degreesPerBelt,
+  belt: BeltColor,
+  rules: GraduationRules = DEFAULT_GRADUATION_RULES,
 ): number {
+  const classesPerDegree = rules.classesPerDegree[belt as keyof BeltRuleValues];
+  const degreesPerBelt = rules.degreesPerBelt[belt as keyof BeltRuleValues];
+  if (classesPerDegree === undefined || degreesPerBelt === undefined) return 0;
   return Math.min(degreesPerBelt, Math.floor(totalClasses / classesPerDegree));
 }
 
@@ -199,9 +202,17 @@ export interface BeltMilestone {
   proj: PaceProjection;
 }
 
+// Aulas necessárias para completar uma faixa inteira (todos os graus dela).
+function beltTotalClasses(belt: BeltColor, rules: GraduationRules): number {
+  const classesPerDegree = rules.classesPerDegree[belt as keyof BeltRuleValues] ?? 0;
+  const degreesPerBelt = rules.degreesPerBelt[belt as keyof BeltRuleValues] ?? 0;
+  return classesPerDegree * degreesPerBelt;
+}
+
 // Projeta as faixas seguintes à atual, até a preta, num único ritmo (`pace` treinos/semana).
-// Cada faixa exige `degreesPerBelt × classesPerDegree` aulas (cumulativo a partir da faixa atual)
-// e herda a data mínima da faixa anterior + tempo mínimo de permanência configurado.
+// Cada faixa tem seu próprio total de aulas (`classesPerDegree × degreesPerBelt`, que varia por
+// faixa); os alvos são cumulativos a partir da faixa atual e cada uma herda a data mínima da
+// anterior + tempo mínimo de permanência configurado.
 // Retorna [] se a faixa atual já for a preta (ou não reconhecida).
 export function getNextBeltChain(
   totalClasses: number,
@@ -213,19 +224,19 @@ export function getNextBeltChain(
   const idx = BELT_ORDER.indexOf(currentBelt);
   if (idx === -1 || idx === BELT_ORDER.length - 1) return [];
 
-  const beltTotal = rules.classesPerDegree * rules.degreesPerBelt;
   const milestones: BeltMilestone[] = [];
   let notBefore: Date | undefined = addYears(
     new Date(beltStartDate + 'T12:00:00'),
-    rules.minStayYears[currentBelt as keyof GraduationRules['minStayYears']] ?? 0,
+    rules.minStayYears[currentBelt as keyof BeltRuleValues] ?? 0,
   );
+  let cumulativeTarget = 0;
 
   for (let i = idx + 1; i < BELT_ORDER.length; i++) {
     const belt = BELT_ORDER[i];
-    const target = beltTotal * (i - idx);
-    const proj = projectAtPace(totalClasses, target, pace, notBefore);
-    milestones.push({ key: belt, target, proj });
-    const stayYears = rules.minStayYears[belt as keyof GraduationRules['minStayYears']];
+    cumulativeTarget += beltTotalClasses(BELT_ORDER[i - 1], rules);
+    const proj = projectAtPace(totalClasses, cumulativeTarget, pace, notBefore);
+    milestones.push({ key: belt, target: cumulativeTarget, proj });
+    const stayYears = rules.minStayYears[belt as keyof BeltRuleValues];
     notBefore = proj.etaDate && stayYears ? addYears(proj.etaDate, stayYears) : notBefore;
   }
   return milestones;

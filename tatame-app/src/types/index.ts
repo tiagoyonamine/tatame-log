@@ -10,18 +10,20 @@ export interface Training {
   tags?: string[]; // técnicas/posições marcadas na anotação (ex.: "armlock", "passagem")
 }
 
+// Valores por faixa colorida (a preta não entra: seus graus são por tempo, não por aulas).
+export interface BeltRuleValues {
+  white: number;
+  blue: number;
+  purple: number;
+  brown: number;
+}
+
 // Regras de graduação — específicas de cada academia/federação.
 // Opcional no perfil: quando ausente, o app usa DEFAULT_GRADUATION_RULES (padrão Alliance).
 export interface GraduationRules {
-  classesPerDegree: number; // aulas necessárias por grau
-  degreesPerBelt: number;   // graus até trocar de faixa
-  minStayYears: {
-    // anos mínimos de permanência na faixa ANTES de poder avançar para a próxima
-    white: number;
-    blue: number;
-    purple: number;
-    brown: number;
-  };
+  classesPerDegree: BeltRuleValues; // aulas necessárias por grau, por faixa
+  degreesPerBelt: BeltRuleValues;   // graus até trocar de faixa, por faixa
+  minStayYears: BeltRuleValues;     // anos mínimos de permanência na faixa ANTES de poder avançar para a próxima
 }
 
 export interface UserProfile {

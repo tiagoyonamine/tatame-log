@@ -30,7 +30,7 @@ Single-page React + TypeScript + Vite app with localStorage persistence. No rout
 **Calculation layer:** All metrics live in pure functions in `src/utils/calculations.ts`. The week boundary is Monday–Sunday (ISO). Key functions:
 
 - `getWeekStreak(trainings, minPerWeek)` — consecutive weeks with ≥N trainings; skips the in-progress current week if it hasn't reached minimum yet (so the streak doesn't reset on Monday)
-- `getCurrentDegree(totalClasses)` — `floor(total / 65)`, capped at 5
+- `getCurrentDegree(totalClasses, belt, rules)` — `floor(total / classesPerDegree[belt])`, capped at `degreesPerBelt[belt]` (both vary per belt)
 - `getPurpleBeltProgress(totalClasses, weeklyAvg)` — returns `estimatedEligibleDate = max(classes-completion-date, 2028-03-08)`
 - `getWeekStatus(count, goal, min)` → `'ideal' | 'acceptable' | 'risk'`
 
@@ -42,9 +42,9 @@ interface UserProfile { belt, beltStartDate, weeklyGoal, minimumWeekly }
 interface AppState { profile, trainings }
 ```
 
-**Alliance graduation rules encoded:**
-- Blue belt: 65 classes/degree × 5 degrees = 325 total
-- Purple belt minimum: 325 classes + 2 years from belt date (hardcoded as `2028-03-08`)
+**Alliance graduation rules encoded** (`GraduationRules` in `src/types/index.ts`, customizable per belt in Settings):
+- Classes per degree vary by belt: white 30, blue 65, purple 75, brown 85 — all 4 degrees/belt
+- Min stay before advancing: blue→purple 2 years, purple→brown 1.5 years, brown→black 1 year (from `beltStartDate`)
 
 ## Component map
 

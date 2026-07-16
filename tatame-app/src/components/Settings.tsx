@@ -25,6 +25,13 @@ const MIN_STAY_FIELDS: { key: keyof GraduationRules['minStayYears']; toLabel: st
   { key: 'brown', toLabel: 'Preta' },
 ];
 
+const BELT_RULE_FIELDS: { key: keyof GraduationRules['classesPerDegree']; label: string }[] = [
+  { key: 'white', label: 'Branca' },
+  { key: 'blue', label: 'Azul' },
+  { key: 'purple', label: 'Roxa' },
+  { key: 'brown', label: 'Marrom' },
+];
+
 function NumberField({ label, value, onChange, step = 1, min = 0 }: {
   label: string;
   value: number;
@@ -75,6 +82,14 @@ export function Settings({ profile, totalClasses, onSave, onClose }: SettingsPro
 
   function setMinStay(key: keyof GraduationRules['minStayYears'], years: number) {
     setRules(r => ({ ...r, minStayYears: { ...r.minStayYears, [key]: years } }));
+  }
+
+  function setClassesPerDegree(key: keyof GraduationRules['classesPerDegree'], n: number) {
+    setRules(r => ({ ...r, classesPerDegree: { ...r.classesPerDegree, [key]: n } }));
+  }
+
+  function setDegreesPerBelt(key: keyof GraduationRules['degreesPerBelt'], n: number) {
+    setRules(r => ({ ...r, degreesPerBelt: { ...r.degreesPerBelt, [key]: n } }));
   }
 
   return (
@@ -170,21 +185,36 @@ export function Settings({ profile, totalClasses, onSave, onClose }: SettingsPro
         {showRules && (
           <div className="space-y-4 bg-slate-800/50 rounded-xl p-4">
             <p className="text-slate-500 text-xs -mt-1">
-              Define como o app projeta seus próximos graus e faixas. Os padrões seguem a regra da Alliance.
+              Define como o app projeta seus próximos graus e faixas. Os padrões seguem a regra da Alliance
+              — o número de aulas por grau muda de faixa para faixa.
             </p>
-            <div className="grid grid-cols-2 gap-3">
-              <NumberField
-                label="Aulas por grau"
-                value={rules.classesPerDegree}
-                min={1}
-                onChange={n => setRules(r => ({ ...r, classesPerDegree: n }))}
-              />
-              <NumberField
-                label="Graus por faixa"
-                value={rules.degreesPerBelt}
-                min={1}
-                onChange={n => setRules(r => ({ ...r, degreesPerBelt: n }))}
-              />
+            <div>
+              <p className="text-slate-400 text-xs mb-2">Aulas por grau, na faixa:</p>
+              <div className="grid grid-cols-2 gap-3">
+                {BELT_RULE_FIELDS.map(f => (
+                  <NumberField
+                    key={f.key}
+                    label={f.label}
+                    value={rules.classesPerDegree[f.key]}
+                    min={1}
+                    onChange={n => setClassesPerDegree(f.key, n)}
+                  />
+                ))}
+              </div>
+            </div>
+            <div>
+              <p className="text-slate-400 text-xs mb-2">Graus por faixa, na faixa:</p>
+              <div className="grid grid-cols-2 gap-3">
+                {BELT_RULE_FIELDS.map(f => (
+                  <NumberField
+                    key={f.key}
+                    label={f.label}
+                    value={rules.degreesPerBelt[f.key]}
+                    min={1}
+                    onChange={n => setDegreesPerBelt(f.key, n)}
+                  />
+                ))}
+              </div>
             </div>
             <div>
               <p className="text-slate-400 text-xs mb-2">Anos mínimos de permanência antes de avançar para:</p>

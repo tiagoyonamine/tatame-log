@@ -31,7 +31,7 @@ import { QuickNoteSheet } from './components/QuickNoteSheet';
 import { Settings } from './components/Settings';
 import { ConfirmDialog } from './components/ConfirmDialog';
 import { Toast } from './components/Toast';
-import type { Training, TrainingType } from './types';
+import type { BeltRuleValues, Training, TrainingType } from './types';
 
 const DEGREE_LABELS = ['Sem grau', '1º grau', '2º grau', '3º grau', '4º grau', '5º grau'];
 
@@ -138,8 +138,10 @@ function Dashboard({ logout, token }: { logout: () => void; token: string }) {
   const paceIdeal = profile.weeklyGoal;
   const pace = getPaceAnalysis(trainings, paceMin, paceIdeal);
   const totalClasses = trainings.length;
-  const degree = getCurrentDegree(totalClasses, rules.classesPerDegree, rules.degreesPerBelt);
-  const beltTotal = rules.classesPerDegree * rules.degreesPerBelt;
+  const currentClassesPerDegree = rules.classesPerDegree[profile.belt as keyof BeltRuleValues];
+  const currentDegreesPerBelt = rules.degreesPerBelt[profile.belt as keyof BeltRuleValues];
+  const degree = getCurrentDegree(totalClasses, profile.belt, rules);
+  const beltTotal = currentClassesPerDegree * currentDegreesPerBelt;
 
   // ─── Ritmo mensal e por dia da semana ───
   const monthBuckets = getMonthBuckets(trainings);
@@ -151,8 +153,8 @@ function Dashboard({ logout, token }: { logout: () => void; token: string }) {
   const trendBeltChain = getNextBeltChain(totalClasses, pace.recentPace, profile.belt, profile.beltStartDate, rules);
 
   const projectionRows: ProjectionRow[] = [];
-  if (degree < rules.degreesPerBelt) {
-    const nextDegreeTarget = (degree + 1) * rules.classesPerDegree;
+  if (degree < currentDegreesPerBelt) {
+    const nextDegreeTarget = (degree + 1) * currentClassesPerDegree;
     projectionRows.push({
       key: 'degree',
       label: `${DEGREE_LABELS[degree + 1] ?? `${degree + 1}º grau`} na ${BELT_NAME_LOWER[profile.belt] ?? profile.belt}`,

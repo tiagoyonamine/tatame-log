@@ -192,6 +192,17 @@ export function projectAtPace(
   return { remaining, weeks, etaDate, minDateBound };
 }
 
+// Projeta a data mais cedo fisicamente possível: 1 treino por dia, sem arredondar em
+// semanas (diferente de projectAtPace). Usado só para o próximo grau (a meta imediata),
+// onde "daqui a poucos dias" é uma resposta útil — não faz sentido para faixas inteiras.
+export function projectAtDailyPace(currentClasses: number, targetClasses: number): PaceProjection {
+  const remaining = Math.max(0, targetClasses - currentClasses);
+  if (remaining === 0) return { remaining: 0, weeks: 0, etaDate: new Date(), minDateBound: false };
+  const etaDate = new Date();
+  etaDate.setDate(etaDate.getDate() + remaining);
+  return { remaining, weeks: null, etaDate, minDateBound: false };
+}
+
 // ─────────────────────────────────────────────
 // CADEIA DE FAIXAS: da faixa atual até a preta
 // ─────────────────────────────────────────────

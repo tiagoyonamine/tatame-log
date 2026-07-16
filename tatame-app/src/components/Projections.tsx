@@ -6,7 +6,8 @@ export interface ProjectionRow {
   key: string;
   label: string;
   accent: string;        // cor do alvo (texto)
-  idealProj: PaceProjection; // "possível em" — projetado no ritmo IDEAL (meta)
+  idealProj: PaceProjection; // "possível em" — melhor caso (próximo grau) ou meta semanal (faixas)
+  idealLabel: string;    // legenda de idealProj: "no ritmo máximo" ou "mantendo a meta semanal"
   trendProj: PaceProjection; // "~N sem" — projetado no ritmo ATUAL (tendência)
 }
 
@@ -14,7 +15,7 @@ interface ProjectionsProps {
   rows: ProjectionRow[];
 }
 
-function PrimaryRow({ label, accent, idealProj, trendProj }: ProjectionRow) {
+function PrimaryRow({ label, accent, idealProj, idealLabel, trendProj }: ProjectionRow) {
   const remaining = idealProj.remaining;
   const sprint = remaining > 0 && remaining <= 5 && !idealProj.minDateBound;
 
@@ -51,6 +52,7 @@ function PrimaryRow({ label, accent, idealProj, trendProj }: ProjectionRow) {
           <span className="text-slate-500 text-sm">sem ritmo ainda</span>
         ) : (
           <div className="text-right">
+            <p className="text-slate-500 text-[10px] uppercase tracking-wider">{idealLabel}</p>
             <p className={`font-display text-xl font-bold leading-none tabular-nums ${accent}`}>
               {formatEtaFull(idealProj.etaDate)}
             </p>
@@ -98,17 +100,22 @@ export function Projections({ rows }: ProjectionsProps) {
   return (
     <div className="bg-slate-800 rounded-2xl p-5 shadow-lg shadow-black/20">
       <p className="text-slate-400 text-xs uppercase tracking-wider mb-4">
-        Possível em · mantendo a meta semanal
+        Possível em
       </p>
 
       {primary && <PrimaryRow {...primary} />}
 
       {rest.length > 0 && (
-        <div className="mt-4 pt-3 border-t border-slate-700/60 divide-y divide-slate-700/40">
-          {rest.map((row, i) => {
-            const { key, ...rowProps } = row;
-            return <CompactRow key={key} {...rowProps} isFinal={i === rest.length - 1} />;
-          })}
+        <div className="mt-4 pt-3 border-t border-slate-700/60">
+          <p className="text-slate-600 text-[10px] uppercase tracking-wider mb-2">
+            Mantendo a meta semanal
+          </p>
+          <div className="divide-y divide-slate-700/40">
+            {rest.map((row, i) => {
+              const { key, ...rowProps } = row;
+              return <CompactRow key={key} {...rowProps} isFinal={i === rest.length - 1} />;
+            })}
+          </div>
         </div>
       )}
     </div>

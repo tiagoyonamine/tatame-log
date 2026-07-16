@@ -14,6 +14,7 @@ import {
   getMonthBuckets,
   getWeekdayDistribution,
   projectAtPace,
+  projectAtDailyPace,
   projectCurrentMonth,
   formatDate,
   DEFAULT_GRADUATION_RULES,
@@ -162,7 +163,8 @@ function Dashboard({ logout, token }: { logout: () => void; token: string }) {
       key: 'degree',
       label: `${DEGREE_LABELS[degree + 1] ?? `${degree + 1}º grau`} na ${BELT_NAME_LOWER[profile.belt] ?? profile.belt}`,
       accent: 'text-blue-400',
-      idealProj: projectAtPace(totalClasses, nextDegreeTarget, paceIdeal),
+      idealProj: projectAtDailyPace(totalClasses, nextDegreeTarget),
+      idealLabel: 'no ritmo máximo',
       trendProj: projectAtPace(totalClasses, nextDegreeTarget, pace.recentPace),
     });
   }
@@ -172,6 +174,7 @@ function Dashboard({ logout, token }: { logout: () => void; token: string }) {
       label: BELT_LABEL[m.key] ?? m.key,
       accent: BELT_CHAIN_ACCENT[m.key] ?? 'text-slate-300',
       idealProj: m.proj,
+      idealLabel: 'mantendo a meta semanal',
       trendProj: trendBeltChain[i].proj,
     });
   });

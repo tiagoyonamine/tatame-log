@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { AuthStatus } from '../hooks/useAuth';
+import { Wordmark, BeltDevice } from './Brand';
 
 interface LoginScreenProps {
   status: AuthStatus;
@@ -45,16 +46,11 @@ export function LoginScreen({ status, onSetup, onLogin }: LoginScreenProps) {
       <div className="w-full max-w-xs">
         {/* Logo */}
         <div className="text-center mb-10">
-          <div className="mx-auto mb-4 w-fit">
-            <svg width="56" height="56" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect width="48" height="48" rx="10" fill="#0f172a"/>
-              <rect x="19" y="19" width="10" height="10" rx="1" fill="#3b82f6"/>
-              <rect x="9" y="9" width="30" height="30" rx="2" stroke="#cbd5e1" strokeWidth="1.6"/>
-              <path d="M9 19 H29 M29 9 V29 M39 29 H19 M19 39 V19" stroke="#cbd5e1" strokeWidth="1.6" strokeLinecap="round"/>
-            </svg>
-          </div>
-          <h1 className="font-display text-white font-bold text-2xl">Tatame Log</h1>
-          <p className="text-slate-500 text-xs mt-1">Dashboard BJJ</p>
+          <h1 className="text-white text-3xl">
+            <Wordmark />
+          </h1>
+          <BeltDevice width={190} className="mx-auto mt-4" />
+          <p className="text-slate-500 text-xs mt-3">Dashboard BJJ</p>
         </div>
 
         {/* Card */}

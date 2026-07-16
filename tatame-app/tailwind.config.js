@@ -8,6 +8,7 @@ export default {
     extend: {
       fontFamily: {
         display: ['"Zen Old Mincho"', 'Georgia', 'serif'],
+        logo: ['"Helvetica Neue"', 'Helvetica', 'Arial', 'sans-serif'],
       },
     },
   },

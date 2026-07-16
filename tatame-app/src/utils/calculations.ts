@@ -326,7 +326,7 @@ export interface WeekdayStat {
 
 const WEEKDAY_LABELS = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
 
-// Distribuição de presença por dia da semana (Seg–Dom na exibição, mas
+// Distribuição de presença por dia da semana (Dom–Sáb na exibição,
 // indexado 0=Dom..6=Sáb como Date.getDay()). Reflete presença histórica,
 // não "faltas" — o app não sabe de treinos que não aconteceram.
 export function getWeekdayDistribution(trainings: Training[]): WeekdayStat[] {

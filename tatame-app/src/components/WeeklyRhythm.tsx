@@ -63,7 +63,7 @@ export function WeeklyRhythm({ weeks, months, monthProjection, weekdayStats, str
   const yFor = (v: number) => PAD_TOP + chartH - (v / maxVal) * chartH;
 
   const maxWeekdayCount = Math.max(1, ...weekdayStats.map(w => w.count));
-  const weekdayOrder = [1, 2, 3, 4, 5, 6, 0]; // Seg .. Dom
+  const weekdayOrder = [0, 1, 2, 3, 4, 5, 6]; // Dom .. Sáb
 
   const VIEW_LABEL: Record<ViewMode, string> = { semanas: 'Semanas', meses: 'Meses' };
 

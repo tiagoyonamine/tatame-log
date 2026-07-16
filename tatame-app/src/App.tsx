@@ -1,7 +1,9 @@
 import { useState } from 'react';
+import { useRegisterSW } from 'virtual:pwa-register/react';
 import { LogOut, LayoutGrid, Clock, NotebookPen, Pencil, Settings as SettingsIcon } from 'lucide-react';
 import { useApp } from './hooks/useApp';
 import { useAuth } from './hooks/useAuth';
+import { UpdatePrompt } from './components/UpdatePrompt';
 import { LoginScreen } from './components/LoginScreen';
 import { OnboardingScreen } from './components/OnboardingScreen';
 import {
@@ -74,9 +76,15 @@ const BELT_CHAIN_ACCENT: Record<string, string> = {
 
 export default function App() {
   const { status, token, setupAccount, login, logout } = useAuth();
+  const {
+    needRefresh: [needRefresh, setNeedRefresh],
+    updateServiceWorker,
+  } = useRegisterSW();
+
+  let screen: React.ReactNode;
 
   if (status === 'loading') {
-    return (
+    screen = (
       <div className="min-h-screen bg-slate-950 flex items-center justify-center">
         <div className="text-center">
           <div className="w-10 h-10 border-2 border-blue-500/30 border-t-blue-500 rounded-full animate-spin mx-auto mb-3" />
@@ -84,23 +92,31 @@ export default function App() {
         </div>
       </div>
     );
-  }
-
-  if (status === 'setup') {
-    return (
+  } else if (status === 'setup') {
+    screen = (
       <OnboardingScreen
         onComplete={(profile, trainings, password) =>
           setupAccount(password, profile, trainings)
         }
       />
     );
+  } else if (status === 'locked') {
+    screen = <LoginScreen status={status} onSetup={async () => {}} onLogin={login} />;
+  } else {
+    screen = <Dashboard logout={logout} token={token!} />;
   }
 
-  if (status === 'locked') {
-    return <LoginScreen status={status} onSetup={async () => {}} onLogin={login} />;
-  }
-
-  return <Dashboard logout={logout} token={token!} />;
+  return (
+    <>
+      {screen}
+      {needRefresh && (
+        <UpdatePrompt
+          onUpdate={() => updateServiceWorker(true)}
+          onDismiss={() => setNeedRefresh(false)}
+        />
+      )}
+    </>
+  );
 }
 
 function Dashboard({ logout, token }: { logout: () => void; token: string }) {

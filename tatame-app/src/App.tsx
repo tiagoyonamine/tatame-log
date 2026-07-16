@@ -4,6 +4,7 @@ import { LogOut, LayoutGrid, Clock, NotebookPen, Pencil, Settings as SettingsIco
 import { useApp } from './hooks/useApp';
 import { useAuth } from './hooks/useAuth';
 import { UpdatePrompt } from './components/UpdatePrompt';
+import { Wordmark, BeltDevice } from './components/Brand';
 import { LoginScreen } from './components/LoginScreen';
 import { OnboardingScreen } from './components/OnboardingScreen';
 import {
@@ -88,7 +89,9 @@ export default function App() {
       <div className="min-h-screen bg-slate-950 flex items-center justify-center">
         <div className="text-center">
           <div className="w-10 h-10 border-2 border-blue-500/30 border-t-blue-500 rounded-full animate-spin mx-auto mb-3" />
-          <p className="text-slate-500 text-sm">Tatame Log</p>
+          <p className="text-slate-500 text-sm">
+            <Wordmark />
+          </p>
         </div>
       </div>
     );
@@ -237,16 +240,13 @@ function Dashboard({ logout, token }: { logout: () => void; token: string }) {
       {/* Header */}
       <header className="sticky top-0 z-40 bg-slate-950/90 backdrop-blur-sm border-b border-slate-800 px-4 py-4">
         <div className="max-w-lg mx-auto flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <svg width="34" height="34" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0">
-              <rect width="48" height="48" rx="10" fill="#0f172a"/>
-              <rect x="19" y="19" width="10" height="10" rx="1" fill="#3b82f6"/>
-              <rect x="9" y="9" width="30" height="30" rx="2" stroke="#cbd5e1" strokeWidth="1.6"/>
-              <path d="M9 19 H29 M29 9 V29 M39 29 H19 M19 39 V19" stroke="#cbd5e1" strokeWidth="1.6" strokeLinecap="round"/>
-            </svg>
-            <div>
-              <h1 className="font-display text-white font-bold text-lg leading-none">Tatame Log</h1>
-              <p className={`text-xs mt-1 font-medium ${BELT_COLOR[profile.belt] ?? 'text-slate-400'}`}>
+          <div>
+            <h1 className="text-white text-[19px] leading-none">
+              <Wordmark />
+            </h1>
+            <div className="flex items-center gap-2 mt-2">
+              <BeltDevice belt={profile.belt} degrees={degree} width={84} />
+              <p className={`text-[11px] font-medium leading-none ${BELT_COLOR[profile.belt] ?? 'text-slate-400'}`}>
                 {BELT_LABEL[profile.belt] ?? profile.belt} • {DEGREE_LABELS[degree]}
               </p>
             </div>

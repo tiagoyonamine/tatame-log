@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { BeltColor, UserProfile, Training, TrainingType } from '../types';
+import { Wordmark, BeltDevice } from './Brand';
 
 const BELTS: { color: BeltColor; label: string; dot: string }[] = [
   { color: 'white', label: 'Branca', dot: 'bg-slate-200' },
@@ -70,16 +71,11 @@ export function OnboardingScreen({ onComplete }: OnboardingScreenProps) {
       <div className="w-full max-w-xs">
         {/* Logo */}
         <div className="text-center mb-8">
-          <div className="mx-auto mb-3 w-fit">
-            <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect width="48" height="48" rx="10" fill="#0f172a"/>
-              <rect x="19" y="19" width="10" height="10" rx="1" fill="#3b82f6"/>
-              <rect x="9" y="9" width="30" height="30" rx="2" stroke="#cbd5e1" strokeWidth="1.6"/>
-              <path d="M9 19 H29 M29 9 V29 M39 29 H19 M19 39 V19" stroke="#cbd5e1" strokeWidth="1.6" strokeLinecap="round"/>
-            </svg>
-          </div>
-          <h1 className="font-display text-white font-bold text-xl">Tatame Log</h1>
-          <p className="text-slate-500 text-xs mt-1">Configure seu dashboard</p>
+          <h1 className="text-white text-2xl">
+            <Wordmark />
+          </h1>
+          <BeltDevice width={160} className="mx-auto mt-3" />
+          <p className="text-slate-500 text-xs mt-3">Configure seu dashboard</p>
         </div>
 
         {/* Step bar */}
